@@ -1,0 +1,73 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: ecovision-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ecovision_root_2026
+      MYSQL_DATABASE: ecovision_db
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/01_schema_ecovision.sql:/docker-entrypoint-initdb.d/01_schema_ecovision.sql:ro
+      - ./database/02_seed_colombia_huila.sql:/docker-entrypoint-initdb.d/02_seed_colombia_huila.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-pecovision_root_2026"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: ecovision-mosquitto
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./iot/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  nodered:
+    image: nodered/node-red:latest
+    container_name: ecovision-nodered
+    restart: unless-stopped
+    ports:
+      - "1880:1880"
+    volumes:
+      - ./iot/nodered/flows.json:/data/flows.json
+    depends_on:
+      - mosquitto
+      - backend
+
+  backend:
+    build: ./backend
+    container_name: ecovision-backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: mysql+pymysql://root:ecovision_root_2026@mysql:3306/ecovision_db?charset=utf8mb4
+      JWT_SECRET: ecovision-sena-adso-2026-prod-secret
+      MQTT_HOST: mosquitto
+      MQTT_PORT: 1883
+      MQTT_ENABLED: "true"
+      SIMULATOR_AUTO_START: "true"
+      SIMULATOR_INTERVAL_SECONDS: 15
+      CORS_ORIGINS: http://localhost:8080,http://localhost:5173
+    ports:
+      - "8000:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      mosquitto:
+        condition: service_started
+
+  frontend:
+    build: ./frontend
+    container_name: ecovision-frontend
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  mysql_data:
