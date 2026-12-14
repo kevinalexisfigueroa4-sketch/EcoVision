@@ -113,8 +113,10 @@ export default function AuthPage() {
     }
   };
 
+  const isRegister = mode === "register";
+
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-[#F8FAFC]">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden grid grid-cols-1 lg:grid-cols-2 bg-[#F8FAFC]">
       {/* PANEL IZQUIERDO: Profundidad atmosférica, dosel tropical, topografía SVG y red IoT */}
       <div className="hidden lg:flex flex-col justify-between p-12 relative overflow-hidden bg-gradient-to-br from-[#022C22] via-[#043D30] to-[#064E3B] text-white">
         {/* Capa 1: Fotografía sutil de bosque de niebla / dosel tropical (22% opacidad) */}
@@ -239,13 +241,17 @@ export default function AuthPage() {
 
       {/* PANEL DERECHO: Gris piedra #F8FAFC con textura sutil de puntos + Tarjeta de Login */}
       <div
-        className="flex items-center justify-center p-6 sm:p-10 bg-[#F8FAFC]"
+        className={`flex items-center justify-center bg-[#F8FAFC] ${isRegister ? "p-4 sm:p-6" : "p-6 sm:p-10"}`}
         style={{
           backgroundImage: "radial-gradient(#CBD5E1 1px, transparent 1px)",
           backgroundSize: "22px 22px",
         }}
       >
-        <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200/80 shadow-xl shadow-slate-200/50 p-8 sm:p-10 space-y-6">
+        <div
+          className={`w-full max-w-md bg-white rounded-2xl border border-slate-200/80 shadow-xl shadow-slate-200/50 ${
+            isRegister ? "p-6 sm:p-7 space-y-4" : "p-8 sm:p-10 space-y-6"
+          }`}
+        >
           <div className="lg:hidden pb-3 border-b border-border-subtle">
             <EcoVisionLogo size={34} />
           </div>
@@ -345,55 +351,76 @@ export default function AuthPage() {
           )}
 
           {mode === "register" && (
-            <form onSubmit={handleRegister} className="space-y-3.5">
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Nombre completo</label>
-                <input
-                  type="text"
-                  required
-                  value={nombreCompleto}
-                  onChange={(e) => setNombreCompleto(e.target.value)}
-                  className={`${INPUT_CLASS} px-3.5`}
-                />
+            <form onSubmit={handleRegister} className="space-y-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Nombre completo</label>
+                  <input
+                    type="text"
+                    required
+                    value={nombreCompleto}
+                    onChange={(e) => setNombreCompleto(e.target.value)}
+                    placeholder="Tu nombre"
+                    className={`${INPUT_CLASS} !h-10 px-3`}
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Rol solicitado</label>
+                  <select
+                    value={rol}
+                    onChange={(e) => setRol(e.target.value)}
+                    className={`${INPUT_CLASS} !h-10 px-3`}
+                  >
+                    <option value="Biologo">Biólogo / Investigador</option>
+                    <option value="Guardaparque">Guardaparque / Operador</option>
+                  </select>
+                </div>
               </div>
+
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">Correo electrónico</label>
-                <input
-                  type="email"
-                  required
-                  value={correo}
-                  onChange={(e) => setCorreo(e.target.value)}
-                  className={`${INPUT_CLASS} px-3.5`}
-                />
+                <div className="relative">
+                  <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="email"
+                    required
+                    value={correo}
+                    onChange={(e) => setCorreo(e.target.value)}
+                    placeholder="usuario@ecovision.co"
+                    className={`${INPUT_CLASS} !h-10 pl-9 pr-3`}
+                  />
+                </div>
               </div>
+
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Contraseña (mín. 8 caracteres, 1 mayúscula y 1 número)
+                  Contraseña <span className="font-normal text-on-surface-muted">(mín. 8, 1 mayúscula y 1 número)</span>
                 </label>
-                <input
-                  type="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className={`${INPUT_CLASS} px-3.5`}
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Rol solicitado</label>
-                <select
-                  value={rol}
-                  onChange={(e) => setRol(e.target.value)}
-                  className={`${INPUT_CLASS} px-3.5`}
-                >
-                  <option value="Biologo">Biólogo / Investigador</option>
-                  <option value="Guardaparque">Guardaparque / Operador</option>
-                </select>
+                <div className="relative">
+                  <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="••••••••"
+                    className={`${INPUT_CLASS} !h-10 pl-9 pr-9`}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((s) => !s)}
+                    tabIndex={-1}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5"
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
               </div>
 
               {/* Casilla que dispara el modal de lectura obligatoria (HU02 / RF-02) */}
               <div
                 onClick={() => !aceptoTerminos && setTermsOpen(true)}
-                className="flex items-start gap-2.5 p-3 rounded-xl border border-border-subtle bg-surface cursor-pointer"
+                className="flex items-start gap-2.5 p-2.5 rounded-xl border border-border-subtle bg-surface cursor-pointer"
               >
                 <input
                   type="checkbox"
@@ -404,7 +431,7 @@ export default function AuthPage() {
                   }}
                   className="mt-0.5 rounded text-primary focus:ring-primary"
                 />
-                <span className="text-xs text-on-surface-muted">
+                <span className="text-xs text-on-surface-muted leading-snug">
                   Acepto los <strong className="text-primary underline">Términos y Condiciones (Ley 1581 de 2012)</strong>.
                   {aceptoTerminos && (
                     <span className="inline-flex items-center gap-1 ml-1 text-emerald font-semibold">
@@ -417,7 +444,7 @@ export default function AuthPage() {
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full h-11 rounded-xl bg-[#10B981] hover:bg-[#059669] text-white text-sm font-semibold shadow-md shadow-emerald/25 transition-all"
+                className="w-full h-10 rounded-xl bg-[#10B981] hover:bg-[#059669] text-white text-sm font-semibold shadow-md shadow-emerald/25 transition-all"
               >
                 {busy ? "Creando cuenta..." : "Registrarme"}
               </button>

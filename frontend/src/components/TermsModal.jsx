@@ -15,6 +15,15 @@ export default function TermsModal({ open, onClose, onAccept }) {
     }
   };
 
+  // Desplazamiento a la mitad de velocidad (0.5x) para fomentar lectura consciente
+  const handleWheel = (e) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    e.preventDefault();
+    el.scrollTop += e.deltaY * 0.5;
+    handleScroll();
+  };
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
       <div className="w-full max-w-2xl rounded-2xl bg-white shadow-2xl border border-border-subtle overflow-hidden">
@@ -33,6 +42,7 @@ export default function TermsModal({ open, onClose, onAccept }) {
         <div
           ref={scrollRef}
           onScroll={handleScroll}
+          onWheel={handleWheel}
           className="max-h-80 overflow-y-auto px-6 py-5 space-y-4 text-sm text-slate-700 leading-relaxed"
         >
           <p className="font-semibold text-on-surface">
