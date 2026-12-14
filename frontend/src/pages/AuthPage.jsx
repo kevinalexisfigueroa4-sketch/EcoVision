@@ -28,6 +28,12 @@ export default function AuthPage() {
   const [info, setInfo] = useState("");
   const [busy, setBusy] = useState(false);
 
+  const switchMode = (nextMode) => {
+    setError("");
+    setInfo("");
+    setMode(nextMode);
+  };
+
   const handleLogin = async (e) => {
     e.preventDefault();
     setError("");
@@ -296,14 +302,14 @@ export default function AuthPage() {
               <div className="flex items-center justify-between text-xs pt-1.5">
                 <button
                   type="button"
-                  onClick={() => setMode("forgot")}
+                  onClick={() => switchMode("forgot")}
                   className="text-on-surface-muted hover:text-primary font-medium transition-colors"
                 >
                   ¿Olvidaste tu contraseña?
                 </button>
                 <button
                   type="button"
-                  onClick={() => setMode("register")}
+                  onClick={() => switchMode("register")}
                   className="text-primary hover:text-emerald-hover font-semibold transition-colors"
                 >
                   Crear cuenta nueva
@@ -412,7 +418,7 @@ export default function AuthPage() {
               </button>
               <button
                 type="button"
-                onClick={() => setMode("login")}
+                onClick={() => switchMode("login")}
                 className="w-full text-xs text-primary hover:text-emerald-hover font-medium transition-colors"
               >
                 Ya tengo cuenta — Iniciar sesión
@@ -445,7 +451,7 @@ export default function AuthPage() {
               </button>
               <button
                 type="button"
-                onClick={() => setMode("login")}
+                onClick={() => switchMode("login")}
                 className="w-full text-xs text-primary hover:text-emerald-hover font-medium transition-colors"
               >
                 Volver al login
