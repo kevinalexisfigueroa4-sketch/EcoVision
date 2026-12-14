@@ -109,36 +109,23 @@ export default function AuthPage() {
 
   return (
     <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-surface">
-      {/* Split izquierdo: Identidad Bio-Analítica Diurna (Manual de Marca v1.0) */}
-      <div className="hidden lg:flex flex-col justify-between p-12 bg-surface-card border-r border-border-subtle">
-        <EcoVisionLogo size={46} subtitle="SENA CIES · ADSO · Colombia" />
+      {/* Split izquierdo: Fondo verde bosque + Eslogan oficial */}
+      <div className="hidden lg:flex flex-col justify-between p-12 bg-gradient-to-br from-primary via-emerald-900 to-slate-900 text-white">
+        <EcoVisionLogo size={46} variant="white" />
 
-        <div className="space-y-6 max-w-lg">
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mint-soft text-primary text-xs font-semibold">
+        <div className="space-y-5 max-w-lg my-auto">
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-mint-soft text-xs font-semibold">
             Piloto Activo: Huila · 32 Departamentos + Bogotá D.C.
           </span>
-          <h2 className="font-sans font-bold text-4xl text-on-surface leading-tight tracking-tight">
-            Monitoreo IoT de <span className="text-primary">Biodiversidad</span> y Medio Biótico en Tiempo Real
+          <h2 className="font-sans font-bold text-4xl text-white leading-tight tracking-tight">
+            Monitoreo IoT de Biodiversidad y Medio Biótico en Tiempo Real
           </h2>
-          <p className="text-sm text-on-surface-muted leading-relaxed">
-            Supervisa estaciones virtuales en reservas naturales, detecta valores anómalos con Inteligencia
-            Artificial (Z-Score/MAD), valida avistamientos taxonómicos y calcula el Índice de Shannon-Wiener.
+          <p className="text-xl font-medium text-mint-soft tracking-tight">
+            Cada señal cuenta. Cada especie importa.
           </p>
-          <div className="grid grid-cols-2 gap-3 pt-2 text-xs">
-            <div className="p-3.5 rounded-xl bg-surface border border-border-subtle">
-              <p className="font-bold text-primary">Arquitectura IoT</p>
-              <p className="text-on-surface-muted font-mono mt-1">Python · MQTT · Node-RED · WS</p>
-            </div>
-            <div className="p-3.5 rounded-xl bg-surface border border-border-subtle">
-              <p className="font-bold text-primary">Seguridad y Cumplimiento</p>
-              <p className="text-on-surface-muted font-mono mt-1">JWT · bcrypt · RBAC · Ley 1581</p>
-            </div>
-          </div>
         </div>
 
-        <p className="text-xs text-on-surface-muted">
-          Kevin Alexis Figueroa Piernagorda — Manual de Marca v1.0 · SRS v3.0 (ISO/IEC/IEEE 29148:2018)
-        </p>
+        <div />
       </div>
 
       {/* Split derecho: Formularios */}
