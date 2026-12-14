@@ -1,11 +1,9 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ShieldCheck, X } from "lucide-react";
 
 export default function TermsModal({ open, onClose, onAccept }) {
   const scrollRef = useRef(null);
   const [scrolledEnd, setScrolledEnd] = useState(false);
-
-  if (!open) return null;
 
   const handleScroll = () => {
     const el = scrollRef.current;
@@ -15,14 +13,23 @@ export default function TermsModal({ open, onClose, onAccept }) {
     }
   };
 
-  // Desplazamiento a la mitad de velocidad (0.5x) para fomentar lectura consciente
-  const handleWheel = (e) => {
+  // Listener nativo no-pasivo para reducir el scroll con rueda exactamente a la mitad (0.5x)
+  useEffect(() => {
+    if (!open) return;
     const el = scrollRef.current;
     if (!el) return;
-    e.preventDefault();
-    el.scrollTop += e.deltaY * 0.5;
-    handleScroll();
-  };
+    const onWheel = (e) => {
+      e.preventDefault();
+      el.scrollTop += e.deltaY * 0.5;
+      if (el.scrollTop + el.clientHeight >= el.scrollHeight - 16) {
+        setScrolledEnd(true);
+      }
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, [open]);
+
+  if (!open) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
@@ -42,7 +49,6 @@ export default function TermsModal({ open, onClose, onAccept }) {
         <div
           ref={scrollRef}
           onScroll={handleScroll}
-          onWheel={handleWheel}
           className="max-h-80 overflow-y-auto px-6 py-5 space-y-4 text-sm text-slate-700 leading-relaxed"
         >
           <p className="font-semibold text-on-surface">
