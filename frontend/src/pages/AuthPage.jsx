@@ -205,6 +205,33 @@ export default function AuthPage() {
         </div>
 
         <div />
+
+        {/* Transición orgánica en capas (onda topográfica + neblina esmeralda) */}
+        <svg
+          className="pointer-events-none absolute top-0 right-0 h-full w-24 xl:w-28 z-20"
+          viewBox="0 0 120 900"
+          preserveAspectRatio="none"
+          fill="none"
+          aria-hidden="true"
+        >
+          {/* Halo sutil esmeralda */}
+          <path
+            d="M42 0 C 98 180, 12 360, 62 540 C 102 700, 32 810, 56 900 L 120 900 L 120 0 Z"
+            fill="#10B981"
+            fillOpacity="0.18"
+          />
+          {/* Capa intermedia de neblina translúcida */}
+          <path
+            d="M64 0 C 110 190, 34 370, 80 550 C 114 700, 54 810, 74 900 L 120 900 L 120 0 Z"
+            fill="#F8FAFC"
+            fillOpacity="0.32"
+          />
+          {/* Curva principal fusionada con el fondo #F8FAFC */}
+          <path
+            d="M84 0 C 118 200, 56 380, 96 560 C 122 700, 74 815, 92 900 L 120 900 L 120 0 Z"
+            fill="#F8FAFC"
+          />
+        </svg>
       </div>
 
       {/* PANEL DERECHO: Gris piedra #F8FAFC con textura sutil de puntos + Tarjeta de Login */}
