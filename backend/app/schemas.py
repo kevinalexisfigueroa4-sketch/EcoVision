@@ -18,6 +18,8 @@ class RegisterRequest(BaseModel):
             raise ValueError("La contraseña debe contener al menos una letra mayúscula")
         if not any(c.isdigit() for c in v):
             raise ValueError("La contraseña debe contener al menos un número")
+        if not any(not c.isalnum() for c in v):
+            raise ValueError("La contraseña debe contener al menos un carácter especial (ej. !@#$%&*)")
         return v
 
 
@@ -41,6 +43,8 @@ class ResetPasswordRequest(BaseModel):
             raise ValueError("La contraseña debe contener al menos una letra mayúscula")
         if not any(c.isdigit() for c in v):
             raise ValueError("La contraseña debe contener al menos un número")
+        if not any(not c.isalnum() for c in v):
+            raise ValueError("La contraseña debe contener al menos un carácter especial (ej. !@#$%&*)")
         return v
 
 
@@ -55,6 +59,8 @@ class ChangePasswordRequest(BaseModel):
             raise ValueError("La contraseña debe contener al menos una letra mayúscula")
         if not any(c.isdigit() for c in v):
             raise ValueError("La contraseña debe contener al menos un número")
+        if not any(not c.isalnum() for c in v):
+            raise ValueError("La contraseña debe contener al menos un carácter especial (ej. !@#$%&*)")
         return v
 
 

@@ -154,7 +154,9 @@ export default function AdminPage() {
           />
         </div>
         <div>
-          <label className="font-semibold block mb-1">Nueva contraseña (mín. 8, mayúscula y número)</label>
+          <label className="font-semibold block mb-1">
+            Nueva contraseña (mín. 8 caracteres, 1 mayúscula, 1 número y 1 carácter especial)
+          </label>
           <input
             type="password"
             required

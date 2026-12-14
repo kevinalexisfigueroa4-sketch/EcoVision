@@ -362,7 +362,10 @@ export default function AuthPage() {
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Contraseña <span className="font-normal text-on-surface-muted">(mín. 8, 1 mayúscula y 1 número)</span>
+                  Contraseña{" "}
+                  <span className="font-normal text-on-surface-muted">
+                    (mín. 8 caracteres, 1 mayúscula, 1 número y 1 carácter especial)
+                  </span>
                 </label>
                 <div className="relative">
                   <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />

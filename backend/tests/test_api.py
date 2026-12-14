@@ -33,7 +33,7 @@ def test_auth_register_terms_and_forgot_password():
             json={
                 "nombre_completo": "Usuario Prueba",
                 "correo": email,
-                "password": "Password123",
+                "password": "Password123!",
                 "rol": "Biologo",
                 "acepto_terminos": False,
             },
@@ -46,7 +46,7 @@ def test_auth_register_terms_and_forgot_password():
             json={
                 "nombre_completo": "Usuario Prueba",
                 "correo": email,
-                "password": "Password123",
+                "password": "Password123!",
                 "rol": "Biologo",
                 "acepto_terminos": True,
             },
@@ -63,14 +63,14 @@ def test_auth_register_terms_and_forgot_password():
 
         r_reset = client.post(
             "/api/v1/auth/reset-password",
-            json={"token": reset_token, "nueva_password": "NewPassword456"},
+            json={"token": reset_token, "nueva_password": "NewPassword456!"},
         )
         assert r_reset.status_code == 200
 
         # Reutilización de token debe fallar (RNF-06)
         r_reuse = client.post(
             "/api/v1/auth/reset-password",
-            json={"token": reset_token, "nueva_password": "AnotherPassword789"},
+            json={"token": reset_token, "nueva_password": "AnotherPassword789!"},
         )
         assert r_reuse.status_code == 400
 
