@@ -109,12 +109,17 @@ export default function AuthPage() {
 
   return (
     <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-surface">
-      {/* Split izquierdo: Fondo verde bosque + Eslogan oficial */}
-      <div className="hidden lg:flex flex-col justify-between p-12 bg-gradient-to-br from-primary via-emerald-900 to-slate-900 text-white">
-        <EcoVisionLogo size={46} variant="white" />
+      {/* Split izquierdo: Fondo verde naturaleza luminoso y amigable */}
+      <div className="hidden lg:flex flex-col justify-between p-12 relative overflow-hidden bg-gradient-to-br from-[#065F46] via-[#059669] to-[#10B981] text-white">
+        <div className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-mint-soft/20 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-28 -left-20 w-96 h-96 rounded-full bg-white/10 blur-3xl" />
 
-        <div className="space-y-5 max-w-lg my-auto">
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-mint-soft text-xs font-semibold">
+        <div className="relative z-10">
+          <EcoVisionLogo size={46} variant="white" />
+        </div>
+
+        <div className="relative z-10 space-y-5 max-w-lg my-auto">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-xs text-white text-xs font-semibold border border-white/20">
             Piloto Activo: Huila · 32 Departamentos + Bogotá D.C.
           </span>
           <h2 className="font-sans font-bold text-4xl text-white leading-tight tracking-tight">
