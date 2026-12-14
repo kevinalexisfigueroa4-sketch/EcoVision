@@ -88,9 +88,6 @@ export default function TermsModal({ open, onClose, onAccept }) {
             supresión de sus datos personales, así como revocar la autorización otorgada comunicándose con el
             administrador del proyecto EcoVision.
           </p>
-          <div className="p-3 rounded-lg bg-normal-container border border-emerald/30 text-primary text-xs font-medium">
-            Fin del documento legal. Al llegar aquí se habilita el botón de aceptación informada.
-          </div>
         </div>
 
         <div className="flex items-center justify-between px-6 py-4 bg-slate-50 border-t border-border-subtle">
