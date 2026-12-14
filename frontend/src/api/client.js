@@ -26,11 +26,15 @@ export async function apiRequest(path, options = {}) {
   });
 
   if (res.status === 401) {
+    const errData = await res.json().catch(() => ({}));
+    if (path.includes("/auth/login")) {
+      throw new Error(errData.detail || "Correo electrónico o contraseña incorrectos");
+    }
     setToken(null);
     if (!window.location.pathname.startsWith("/login")) {
       window.location.href = "/login";
     }
-    throw new Error("Sesión expirada o no autorizada");
+    throw new Error(errData.detail || "Sesión expirada o no autorizada");
   }
 
   if (options.rawResponse) {
