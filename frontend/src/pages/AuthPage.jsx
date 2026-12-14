@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { CheckCircle2, KeyRound, Leaf } from "lucide-react";
+import { CheckCircle2, KeyRound } from "lucide-react";
 import { apiRequest } from "../api/client";
 import { useAuth } from "../context/AuthContext";
+import EcoVisionLogo from "../components/EcoVisionLogo";
 import TermsModal from "../components/TermsModal";
 
 export default function AuthPage() {
@@ -108,52 +109,47 @@ export default function AuthPage() {
 
   return (
     <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-surface">
-      {/* Split izquierdo: Identidad Bio-Analítica */}
-      <div className="hidden lg:flex flex-col justify-between p-12 bg-gradient-to-br from-primary via-emerald-900 to-slate-900 text-white">
-        <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-white/15 flex items-center justify-center backdrop-blur">
-            <Leaf className="w-6 h-6 text-mint-soft" />
-          </div>
-          <div>
-            <h1 className="font-display font-extrabold text-2xl">EcoVision</h1>
-            <p className="text-xs text-mint-soft">SENA CIES · ADSO · Colombia</p>
-          </div>
-        </div>
+      {/* Split izquierdo: Identidad Bio-Analítica Diurna (Manual de Marca v1.0) */}
+      <div className="hidden lg:flex flex-col justify-between p-12 bg-surface-card border-r border-border-subtle">
+        <EcoVisionLogo size={46} subtitle="SENA CIES · ADSO · Colombia" />
 
         <div className="space-y-6 max-w-lg">
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-mint-soft text-xs font-semibold">
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mint-soft text-primary text-xs font-semibold">
             Piloto Activo: Huila · 32 Departamentos + Bogotá D.C.
           </span>
-          <h2 className="font-display font-extrabold text-4xl leading-tight">
-            Monitoreo IoT de Biodiversidad y Medio Biótico en Tiempo Real
+          <h2 className="font-sans font-bold text-4xl text-on-surface leading-tight tracking-tight">
+            Monitoreo IoT de <span className="text-primary">Biodiversidad</span> y Medio Biótico en Tiempo Real
           </h2>
-          <p className="text-sm text-emerald-100 leading-relaxed">
+          <p className="text-sm text-on-surface-muted leading-relaxed">
             Supervisa estaciones virtuales en reservas naturales, detecta valores anómalos con Inteligencia
             Artificial (Z-Score/MAD), valida avistamientos taxonómicos y calcula el Índice de Shannon-Wiener.
           </p>
           <div className="grid grid-cols-2 gap-3 pt-2 text-xs">
-            <div className="p-3.5 rounded-xl bg-white/10 backdrop-blur">
-              <p className="font-bold text-mint-soft">Arquitectura IoT</p>
-              <p className="text-emerald-100 mt-0.5">Python · MQTT · Node-RED · WebSockets</p>
+            <div className="p-3.5 rounded-xl bg-surface border border-border-subtle">
+              <p className="font-bold text-primary">Arquitectura IoT</p>
+              <p className="text-on-surface-muted font-mono mt-1">Python · MQTT · Node-RED · WS</p>
             </div>
-            <div className="p-3.5 rounded-xl bg-white/10 backdrop-blur">
-              <p className="font-bold text-mint-soft">Seguridad y Cumplimiento</p>
-              <p className="text-emerald-100 mt-0.5">JWT · bcrypt · RBAC · Ley 1581 de 2012</p>
+            <div className="p-3.5 rounded-xl bg-surface border border-border-subtle">
+              <p className="font-bold text-primary">Seguridad y Cumplimiento</p>
+              <p className="text-on-surface-muted font-mono mt-1">JWT · bcrypt · RBAC · Ley 1581</p>
             </div>
           </div>
         </div>
 
-        <p className="text-xs text-emerald-200/80">
-          Kevin Alexis Figueroa Piernagorda — Versión 3.0 (ISO/IEC/IEEE 29148:2018)
+        <p className="text-xs text-on-surface-muted">
+          Kevin Alexis Figueroa Piernagorda — Manual de Marca v1.0 · SRS v3.0 (ISO/IEC/IEEE 29148:2018)
         </p>
       </div>
 
       {/* Split derecho: Formularios */}
-      <div className="flex items-center justify-center p-6 sm:p-10">
-        <div className="w-full max-w-md bg-white rounded-2xl shadow-xl border border-border-subtle p-7 space-y-6">
+      <div className="flex items-center justify-center p-6 sm:p-10 bg-surface">
+        <div className="w-full max-w-md bg-surface-card rounded-xl shadow-sm border border-border-subtle p-7 space-y-6">
+          <div className="lg:hidden pb-2 border-b border-border-subtle">
+            <EcoVisionLogo size={34} subtitle="Monitoreo Biótico IoT" />
+          </div>
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="font-display font-bold text-2xl text-on-surface">
+              <h2 className="font-sans font-bold text-2xl text-on-surface">
                 {mode === "login" && "Iniciar Sesión"}
                 {mode === "register" && "Crear Cuenta"}
                 {mode === "forgot" && "Recuperar Contraseña"}
@@ -203,9 +199,9 @@ export default function AuthPage() {
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full py-2.5 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-emerald-hover transition"
+                className="w-full py-2.5 rounded-lg bg-emerald text-white text-sm font-semibold hover:bg-emerald-hover transition"
               >
-                {busy ? "Autenticando..." : "Ingresar a EcoVision"}
+                {busy ? "Autenticando..." : "Iniciar Sesión"}
               </button>
 
               <div className="flex items-center justify-between text-xs pt-1">

@@ -350,37 +350,51 @@ def export_pdf(
 
     buf = io.BytesIO()
     c = canvas.Canvas(buf, pagesize=letter)
-    c.setFont("Helvetica-Bold", 16)
-    c.drawString(50, 750, "EcoVision — Reporte Técnico de Monitoreo y Biodiversidad")
-    c.setFont("Helvetica", 10)
-    c.drawString(50, 732, f"Generado por: {current_user.nombre_completo} ({current_user.rol.nombre})")
-    c.drawString(50, 718, f"Fecha UTC: {datetime.utcnow().isoformat()}Z")
+    # Encabezado oficial Verde Bosque #065F46 (Manual de Marca EcoVision v1.0)
+    c.setFillColorRGB(6 / 255, 95 / 255, 70 / 255)
+    c.rect(0, 735, 612, 60, fill=1, stroke=0)
+    c.setFillColorRGB(1, 1, 1)
+    c.setFont("Helvetica-Bold", 15)
+    c.drawString(50, 764, "EcoVision — Reporte Técnico de Monitoreo y Biodiversidad")
+    c.setFont("Helvetica", 9.5)
+    c.drawString(50, 747, "Plataforma Web IoT de Monitoreo de Biodiversidad y Medio Biótico · Manual de Marca v1.0")
 
-    c.setFont("Helvetica-Bold", 12)
-    c.drawString(50, 690, "1. Resumen Estadístico de Mediciones")
+    c.setFillColorRGB(15 / 255, 23 / 255, 42 / 255)
     c.setFont("Helvetica", 10)
-    c.drawString(60, 672, f"Total registros analizados: {len(rows)}")
+    c.drawString(50, 718, f"Generado por: {current_user.nombre_completo} ({current_user.rol.nombre})")
+    c.drawString(50, 704, f"Fecha UTC: {datetime.utcnow().isoformat()}Z")
+
+    c.setFillColorRGB(6 / 255, 95 / 255, 70 / 255)
+    c.setFont("Helvetica-Bold", 12)
+    c.drawString(50, 680, "1. Resumen Estadístico de Mediciones")
+    c.setFillColorRGB(15 / 255, 23 / 255, 42 / 255)
+    c.setFont("Helvetica", 10)
+    c.drawString(60, 662, f"Total registros analizados: {len(rows)}")
     if vals:
         c.drawString(
             60,
-            658,
+            648,
             f"Mínimo: {min(vals):.2f} | Máximo: {max(vals):.2f} | Promedio: {sum(vals)/len(vals):.2f} | Anomalías IA: {anoms}",
         )
 
+    c.setFillColorRGB(6 / 255, 95 / 255, 70 / 255)
     c.setFont("Helvetica-Bold", 12)
-    c.drawString(50, 630, "2. Indicadores de Biodiversidad (Índice de Shannon-Wiener)")
+    c.drawString(50, 622, "2. Indicadores de Biodiversidad (Índice de Shannon-Wiener)")
+    c.setFillColorRGB(15 / 255, 23 / 255, 42 / 255)
     c.setFont("Helvetica", 10)
     c.drawString(
         60,
-        612,
+        604,
         f"Riqueza (S): {shannon['riqueza_especies_s']} | Abundancia (N): {shannon['abundancia_total_n']} | Shannon (H'): {shannon['indice_shannon_h']} | Pielou (J'): {shannon['equitatividad_pielou_j']}",
     )
-    c.drawString(60, 598, f"Interpretación: {shannon['interpretacion']}")
+    c.drawString(60, 590, f"Interpretación: {shannon['interpretacion']}")
 
+    c.setFillColorRGB(6 / 255, 95 / 255, 70 / 255)
     c.setFont("Helvetica-Bold", 12)
-    c.drawString(50, 568, "3. Últimas Mediciones Registradas")
+    c.drawString(50, 562, "3. Últimas Mediciones Registradas")
+    c.setFillColorRGB(15 / 255, 23 / 255, 42 / 255)
     c.setFont("Helvetica", 8.5)
-    y = 550
+    y = 544
     c.drawString(50, y, "Fecha UTC                 | Nodo        | Sensor      | Valor       | IA")
     y -= 14
     for m, s, d in rows[:30]:

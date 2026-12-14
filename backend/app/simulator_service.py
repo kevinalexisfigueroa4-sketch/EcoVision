@@ -107,12 +107,18 @@ async def ingest_measurement(
 
     created_alerts = []
     if es_anomalia:
+        nodo_code = dispositivo.codigo_nodo if dispositivo else f"DEV-{sensor.id_dispositivo}"
+        estrato_txt = dispositivo.estrato if dispositivo else "General"
+        msg_ia = (
+            f"Anomalía IA detectada ({sensor.tipo_sensor}: {valor:.2f} {sensor.unidad_medida}) "
+            f"en {nodo_code} ({estrato_txt}) — Score IA={puntaje:.2f}"
+        )
         alerta_ia = Alerta(
             id_medicion=medicion.id_medicion,
             id_regla=None,
             origen="IA_Anomalia",
             severidad=severidad_ia,
-            mensaje=f"[{sensor.codigo_sensor}] {motivo_ia}",
+            mensaje=msg_ia[:255],
             estado="Abierta",
             creada_en=now,
         )

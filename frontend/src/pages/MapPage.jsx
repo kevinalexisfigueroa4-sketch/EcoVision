@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import L from "leaflet";
-import { AlertTriangle, Cpu, Layers, MapPin, Radio, ShieldAlert, Thermometer } from "lucide-react";
+import { Cpu, Layers, Leaf, MapPin, Radio, ShieldAlert, Thermometer } from "lucide-react";
 import { apiRequest } from "../api/client";
 import { useTerritory } from "../context/TerritoryContext";
 
@@ -25,6 +25,7 @@ const TILE_LAYERS = {
 export default function MapPage() {
   const { selectedDepto, lastWsEvent } = useTerritory();
   const [summary, setSummary] = useState(null);
+  const [shannon, setShannon] = useState(null);
   const [tileKey, setTileKey] = useState("osm");
   const [showPolygons, setShowPolygons] = useState(true);
   const [statusFilter, setStatusFilter] = useState("all");
@@ -37,6 +38,9 @@ export default function MapPage() {
     if (!selectedDepto) return;
     apiRequest(`/api/v1/territorio/mapa-resumen?id_departamento=${selectedDepto.id_departamento}`)
       .then(setSummary)
+      .catch(() => {});
+    apiRequest(`/api/v1/mediciones/biodiversidad/indices?id_departamento=${selectedDepto.id_departamento}`)
+      .then(setShannon)
       .catch(() => {});
   };
 
@@ -194,59 +198,65 @@ export default function MapPage() {
         </div>
       </div>
 
-      {/* 4 KPIs Superiores (P-01) */}
+      {/* 4 KPIs Superiores (Figura 2 Manual de Marca) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white rounded-2xl p-4 border border-border-subtle shadow-xs flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-normal-container text-primary flex items-center justify-center">
+        <div className="bg-surface-card rounded-xl p-4 border border-border-subtle flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-lg bg-mint-soft text-primary flex items-center justify-center">
             <Cpu className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-xs text-on-surface-muted font-medium">Estaciones en Línea</p>
-            <p className="text-2xl font-display font-bold text-on-surface">
-              {kpis.dispositivos_en_linea} <span className="text-sm font-normal text-slate-400">/ {kpis.dispositivos_totales}</span>
+            <p className="text-xs text-on-surface-muted font-medium">Estaciones Activas</p>
+            <p className="text-2xl font-mono font-bold text-on-surface">
+              {kpis.dispositivos_en_linea} <span className="text-sm font-normal text-on-surface-muted">/ {kpis.dispositivos_totales}</span>
             </p>
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl p-4 border border-border-subtle shadow-xs flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-mint-pill text-primary flex items-center justify-center">
+        <div className="bg-surface-card rounded-xl p-4 border border-border-subtle flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-lg bg-mint-soft text-primary flex items-center justify-center">
             <Thermometer className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-xs text-on-surface-muted font-medium">Sensores Activos</p>
-            <p className="text-2xl font-display font-bold text-on-surface">{kpis.sensores_activos}</p>
+            <p className="text-xs text-on-surface-muted font-medium">Sensores en Línea</p>
+            <p className="text-2xl font-mono font-bold text-on-surface">{kpis.sensores_activos}</p>
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl p-4 border border-border-subtle shadow-xs flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-warning-container text-warning flex items-center justify-center">
-            <AlertTriangle className="w-5 h-5" />
-          </div>
-          <div>
-            <p className="text-xs text-on-surface-muted font-medium">Alertas Activas</p>
-            <p className="text-2xl font-display font-bold text-on-surface">{kpis.alertas_activas}</p>
-          </div>
-        </div>
-
-        <div className="bg-white rounded-2xl p-4 border border-border-subtle shadow-xs flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-critical-container text-critical flex items-center justify-center">
+        <div className="bg-surface-card rounded-xl p-4 border border-border-subtle flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-lg bg-critical-container text-critical flex items-center justify-center">
             <ShieldAlert className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-xs text-on-surface-muted font-medium">Anomalías IA Abiertas</p>
-            <p className="text-2xl font-display font-bold text-critical">{kpis.anomalias_ia_activas}</p>
+            <p className="text-xs text-on-surface-muted font-medium">Anomalías IA Activas</p>
+            <p className="text-2xl font-mono font-bold text-critical">
+              {kpis.anomalias_ia_activas}{" "}
+              <span className="text-xs font-normal text-on-surface-muted">/ {kpis.alertas_activas} alertas</span>
+            </p>
+          </div>
+        </div>
+
+        <div className="bg-surface-card rounded-xl p-4 border border-border-subtle flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-lg bg-mint-soft text-primary flex items-center justify-center">
+            <Leaf className="w-5 h-5" />
+          </div>
+          <div>
+            <p className="text-xs text-on-surface-muted font-medium">Índice de Shannon</p>
+            <p className="text-2xl font-mono font-bold text-primary">
+              {shannon ? `${Number(shannon.indice_shannon_h).toFixed(2)} H'` : "—"}
+            </p>
           </div>
         </div>
       </div>
 
-      {/* Estado vacío territorial si el departamento aún está en Próximamente (HU11) */}
+      {/* Microcopy oficial de Escalabilidad Territorial (Manual de Marca Sección 6) */}
       {summary && !summary.departamento.activo && (
         <div className="p-4 rounded-xl bg-inactive-container border border-border-subtle flex items-center gap-3 text-sm text-on-surface-muted">
           <MapPin className="w-5 h-5 text-inactive shrink-0" />
           <span>
-            <strong>Sin estaciones desplegadas aún en {summary.departamento.nombre}.</strong> Este departamento está
-            habilitado en la estructura territorial nacional de Colombia para futura expansión. Seleccione{" "}
-            <strong>Huila</strong> para ver el piloto operativo.
+            <strong className="text-on-surface">
+              Próximamente — Sin estaciones bióticas desplegadas aún en este departamento ({summary.departamento.nombre}).
+            </strong>{" "}
+            Seleccione <strong className="text-primary">Huila (Activo)</strong> para visualizar el piloto operativo.
           </span>
         </div>
       )}
@@ -273,11 +283,18 @@ export default function MapPage() {
             <button
               onClick={() => setShowPolygons((s) => !s)}
               className={`px-2 py-1 rounded-lg text-[11px] font-semibold border ${
-                showPolygons ? "bg-mint-pill text-primary border-emerald/40" : "text-slate-500 border-border-subtle"
+                showPolygons ? "bg-mint-soft text-primary border-emerald/40" : "text-on-surface-muted border-border-subtle"
               }`}
             >
               Reservas
             </button>
+          </div>
+
+          {/* Leyenda de estados (Figura 2 Manual de Marca) */}
+          <div className="absolute bottom-3 left-3 z-[400] bg-white/95 backdrop-blur rounded-lg shadow-sm border border-border-subtle px-3 py-2 text-[11px] space-y-1">
+            <div className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-emerald inline-block" /> Normal</div>
+            <div className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-warning inline-block" /> Advertencia / Batería &lt; 20%</div>
+            <div className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-critical inline-block" /> Alerta Crítica / Anomalía IA</div>
           </div>
         </div>
 
