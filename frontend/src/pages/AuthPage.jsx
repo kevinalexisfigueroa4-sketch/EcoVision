@@ -122,9 +122,34 @@ export default function AuthPage() {
   const isRegister = mode === "register";
 
   return (
-    <div className="min-h-screen lg:h-screen lg:overflow-hidden grid grid-cols-1 lg:grid-cols-[60%_40%] bg-[#F8FAFC]">
+    <div
+      className="min-h-screen lg:h-screen lg:overflow-hidden grid grid-cols-1 lg:grid-cols-[60%_40%] bg-[#F8FAFC] relative"
+      style={{
+        backgroundImage: "radial-gradient(#CBD5E1 1px, transparent 1px)",
+        backgroundSize: "22px 22px",
+      }}
+    >
+      {/* Definición de clipPath orgánico para que el patrón de puntos continúe hasta el borde curvo */}
+      <svg width="0" height="0" className="absolute" aria-hidden="true">
+        <defs>
+          <clipPath id="ecovision-wave-clip" clipPathUnits="objectBoundingBox">
+            <path d="M 0,0 L 0.965,0 C 1.005,0.22 0.915,0.42 0.965,0.62 C 1.005,0.78 0.935,0.90 0.96,1 L 0,1 Z" />
+          </clipPath>
+        </defs>
+      </svg>
+
       {/* PANEL IZQUIERDO: Profundidad atmosférica, dosel tropical, topografía SVG y red IoT */}
-      <div className="hidden lg:flex flex-col justify-between p-12 relative overflow-hidden bg-gradient-to-br from-[#022C22] via-[#043D30] to-[#064E3B] text-white">
+      <div className="hidden lg:block relative h-full">
+        {/* Halo esmeralda suave detrás del recorte orgánico */}
+        <div
+          className="pointer-events-none absolute inset-0 translate-x-2.5 bg-[#10B981]/20"
+          style={{ clipPath: "url(#ecovision-wave-clip)" }}
+        />
+
+        <div
+          className="h-full flex flex-col justify-between p-12 pr-20 relative overflow-hidden bg-gradient-to-br from-[#022C22] via-[#043D30] to-[#064E3B] text-white"
+          style={{ clipPath: "url(#ecovision-wave-clip)" }}
+        >
         {/* Capa 1: Fotografía sutil de bosque de niebla / dosel tropical (22% opacidad) */}
         <div
           className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-[0.22] scale-105"
@@ -205,43 +230,11 @@ export default function AuthPage() {
         </div>
 
         <div />
-
-        {/* Transición orgánica en capas (onda topográfica + neblina esmeralda) */}
-        <svg
-          className="pointer-events-none absolute top-0 right-0 h-full w-24 xl:w-28 z-20"
-          viewBox="0 0 120 900"
-          preserveAspectRatio="none"
-          fill="none"
-          aria-hidden="true"
-        >
-          {/* Halo sutil esmeralda */}
-          <path
-            d="M42 0 C 98 180, 12 360, 62 540 C 102 700, 32 810, 56 900 L 120 900 L 120 0 Z"
-            fill="#10B981"
-            fillOpacity="0.18"
-          />
-          {/* Capa intermedia de neblina translúcida */}
-          <path
-            d="M64 0 C 110 190, 34 370, 80 550 C 114 700, 54 810, 74 900 L 120 900 L 120 0 Z"
-            fill="#F8FAFC"
-            fillOpacity="0.32"
-          />
-          {/* Curva principal fusionada con el fondo #F8FAFC */}
-          <path
-            d="M84 0 C 118 200, 56 380, 96 560 C 122 700, 74 815, 92 900 L 120 900 L 120 0 Z"
-            fill="#F8FAFC"
-          />
-        </svg>
+        </div>
       </div>
 
-      {/* PANEL DERECHO: Gris piedra #F8FAFC con textura sutil de puntos + Tarjeta de Login */}
-      <div
-        className={`flex items-center justify-center bg-[#F8FAFC] ${isRegister ? "p-4 sm:p-6" : "p-6 sm:p-10"}`}
-        style={{
-          backgroundImage: "radial-gradient(#CBD5E1 1px, transparent 1px)",
-          backgroundSize: "22px 22px",
-        }}
-      >
+      {/* PANEL DERECHO: Transparente sobre el lienzo continuo de puntos + Tarjeta de Login */}
+      <div className={`flex items-center justify-center ${isRegister ? "p-4 sm:p-6" : "p-6 sm:p-10"}`}>
         <div
           className={`w-full max-w-md bg-white rounded-2xl border border-slate-200/80 shadow-xl shadow-slate-200/50 ${
             isRegister ? "p-6 sm:p-7 space-y-4" : "p-8 sm:p-10 space-y-6"
