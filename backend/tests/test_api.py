@@ -5,7 +5,13 @@ from app.main import app
 
 
 def _login(client: TestClient, rol: str) -> dict:
-    r = client.post("/api/v1/auth/demo-login", json={"rol": rol})
+    creds = {
+        "Administrador": ("admin@ecovision.co", "Admin2026!"),
+        "Biologo": ("biologo@ecovision.co", "Biologo2026!"),
+        "Guardaparque": ("guardaparque@ecovision.co", "Guarda2026!"),
+    }
+    correo, password = creds[rol]
+    r = client.post("/api/v1/auth/login", json={"correo": correo, "password": password})
     assert r.status_code == 200, r.text
     token = r.json()["access_token"]
     return {"Authorization": f"Bearer {token}"}

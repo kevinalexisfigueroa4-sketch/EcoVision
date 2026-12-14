@@ -8,7 +8,7 @@
 | **Biólogo** | `biologo@ecovision.co` | `Biologo2026!` | Series históricas, validación taxonómica, Índice Shannon `H'`, Exportar CSV/PDF |
 | **Guardaparque** | `guardaparque@ecovision.co` | `Guarda2026!` | Mapa Ecológico en vivo, atención y resolución de alertas en campo |
 
-> En la pantalla `/login` también existen **3 botones de Acceso Rápido Demo (1 clic)**.
+> Por seguridad, el acceso exige siempre correo y contraseña verificados con `bcrypt` + JWT (no se exponen botones de acceso sin contraseña).
 
 ---
 

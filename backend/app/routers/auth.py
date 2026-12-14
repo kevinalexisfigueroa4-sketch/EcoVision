@@ -7,7 +7,6 @@ from app.database import get_db
 from app.models import Rol, Usuario, utcnow
 from app.schemas import (
     ChangePasswordRequest,
-    DemoLoginRequest,
     ForgotPasswordRequest,
     LoginRequest,
     RegisterRequest,
@@ -82,22 +81,6 @@ def login(payload: LoginRequest, request: Request, db: Session = Depends(get_db)
     if not user.activo:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Cuenta desactivada por un administrador")
     log_audit(db, user.id_usuario, "LOGIN", "usuarios", user.id_usuario, {"correo": user.correo}, request)
-    db.commit()
-    token = create_access_token(user)
-    return {"access_token": token, "token_type": "bearer", "user": _serialize_user(user)}
-
-
-@router.post("/demo-login")
-def demo_login(payload: DemoLoginRequest, request: Request, db: Session = Depends(get_db)):
-    email_map = {
-        "Administrador": "admin@ecovision.co",
-        "Biologo": "biologo@ecovision.co",
-        "Guardaparque": "guardaparque@ecovision.co",
-    }
-    user = db.query(Usuario).filter(Usuario.correo == email_map[payload.rol]).first()
-    if not user:
-        raise HTTPException(status_code=404, detail="Usuario demo no encontrado")
-    log_audit(db, user.id_usuario, "DEMO_LOGIN", "usuarios", user.id_usuario, {"rol": payload.rol}, request)
     db.commit()
     token = create_access_token(user)
     return {"access_token": token, "token_type": "bearer", "user": _serialize_user(user)}

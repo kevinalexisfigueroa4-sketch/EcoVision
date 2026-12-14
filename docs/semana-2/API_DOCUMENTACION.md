@@ -11,8 +11,7 @@
 | Método | Ruta | Acceso | Descripción |
 | :--- | :--- | :--- | :--- |
 | `POST` | `/api/v1/auth/register` | Público | Registro de usuario con validación de contraseña fuerte y aceptación obligatoria de Términos (Ley 1581). |
-| `POST` | `/api/v1/auth/login` | Público | Inicio de sesión con correo y contraseña; devuelve JWT. |
-| `POST` | `/api/v1/auth/demo-login` | Público | Acceso rápido demo por rol (`Administrador`, `Biologo`, `Guardaparque`). |
+| `POST` | `/api/v1/auth/login` | Público | Inicio de sesión seguro con correo y contraseña (bcrypt); devuelve JWT. |
 | `POST` | `/api/v1/auth/forgot-password` | Público | Genera token temporal de recuperación (15 min, un solo uso). |
 | `POST` | `/api/v1/auth/reset-password` | Público | Restablece contraseña validando vigencia del token. |
 | `GET` | `/api/v1/auth/me` | Autenticado | Devuelve perfil del usuario autenticado. |

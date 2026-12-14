@@ -33,7 +33,7 @@ docker compose up --build -d
 - **Web EcoVision:** `http://localhost:5173`
 - **API Swagger:** `http://127.0.0.1:8000/docs`
 
-### Credenciales Demo (o Acceso Rápido 1-Clic en `/login`)
+### Credenciales Iniciales de Prueba (Autenticación JWT obligatoria)
 - **Administrador:** `admin@ecovision.co` / `Admin2026!`
 - **Biólogo:** `biologo@ecovision.co` / `Biologo2026!`
 - **Guardaparque:** `guardaparque@ecovision.co` / `Guarda2026!`

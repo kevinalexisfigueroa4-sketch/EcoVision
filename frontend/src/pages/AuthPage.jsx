@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { CheckCircle2, KeyRound, Leaf, Shield, UserCheck, Users } from "lucide-react";
+import { CheckCircle2, KeyRound, Leaf } from "lucide-react";
 import { apiRequest } from "../api/client";
 import { useAuth } from "../context/AuthContext";
 import TermsModal from "../components/TermsModal";
@@ -29,23 +29,6 @@ export default function AuthPage() {
       const data = await apiRequest("/api/v1/auth/login", {
         method: "POST",
         body: { correo, password },
-      });
-      loginSuccess(data);
-      navigate("/mapa");
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const handleDemo = async (demoRol) => {
-    setError("");
-    setBusy(true);
-    try {
-      const data = await apiRequest("/api/v1/auth/demo-login", {
-        method: "POST",
-        body: { rol: demoRol },
       });
       loginSuccess(data);
       navigate("/mapa");
@@ -232,39 +215,6 @@ export default function AuthPage() {
                 <button type="button" onClick={() => setMode("register")} className="text-primary font-semibold hover:underline">
                   Crear cuenta nueva
                 </button>
-              </div>
-
-              {/* Accesos Rápidos Demo por Rol (HU04 / RF-03) */}
-              <div className="pt-4 border-t border-border-subtle space-y-2">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-on-surface-muted text-center">
-                  Acceso Rápido Demo (1 Clic)
-                </p>
-                <div className="grid grid-cols-3 gap-2">
-                  <button
-                    type="button"
-                    disabled={busy}
-                    onClick={() => handleDemo("Administrador")}
-                    className="flex flex-col items-center gap-1 p-2.5 rounded-xl border border-border-subtle hover:border-primary hover:bg-normal-container/40 text-xs font-semibold text-on-surface transition"
-                  >
-                    <Shield className="w-4 h-4 text-primary" /> Admin
-                  </button>
-                  <button
-                    type="button"
-                    disabled={busy}
-                    onClick={() => handleDemo("Biologo")}
-                    className="flex flex-col items-center gap-1 p-2.5 rounded-xl border border-border-subtle hover:border-primary hover:bg-normal-container/40 text-xs font-semibold text-on-surface transition"
-                  >
-                    <UserCheck className="w-4 h-4 text-emerald" /> Biólogo
-                  </button>
-                  <button
-                    type="button"
-                    disabled={busy}
-                    onClick={() => handleDemo("Guardaparque")}
-                    className="flex flex-col items-center gap-1 p-2.5 rounded-xl border border-border-subtle hover:border-primary hover:bg-normal-container/40 text-xs font-semibold text-on-surface transition"
-                  >
-                    <Users className="w-4 h-4 text-warning" /> Guardaparque
-                  </button>
-                </div>
               </div>
             </form>
           )}

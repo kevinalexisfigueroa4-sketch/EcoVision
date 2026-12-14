@@ -17,7 +17,7 @@
 - **Base de datos en 3FN:** 12 tablas exactas según el MER (`roles`, `usuarios`, `bitacora_auditoria`, `departamentos`, `reservas`, `dispositivos`, `sensores`, `mediciones`, `especies`, `registros_bioticos`, `reglas_umbral`, `alertas`).
 
 ### 3. Demostración en Vivo del MVP (4 min)
-1. **Autenticación y Ley 1581 (`/login`):** Mostrar el modal de Términos con scroll obligatorio y entrar con 1 clic como **Administrador**.
+1. **Autenticación y Ley 1581 (`/login`):** Mostrar el modal de Términos con scroll obligatorio e iniciar sesión con correo y contraseña como **Administrador** (`admin@ecovision.co`).
 2. **Mapa Ecológico y Escalabilidad Territorial (`/mapa`):** Mostrar los polígonos de La Tatacoa, Guácharos, Siberia Ceibas y Magdalena en el Huila; cambiar el selector superior a otro departamento (p. ej. Amazonas) para evidenciar la escalabilidad nacional; regresar al Huila.
 3. **Simulador IoT + Detección IA en Tiempo Real:** Abrir el drawer **Simulador IoT** y pulsar **"Simular Ruido Motosierra (86.4 dBA)"**. Mostrar el Toast emergente instantáneo, el pin rojo parpadeante en el mapa y el incremento del contador de alertas en menos de 2 segundos.
 4. **Analítica de Biodiversidad (`/mediciones`):** Mostrar la gráfica comparativa con el punto rojo de anomalía IA, la pestaña de Registros Bióticos, el cálculo del **Índice de Shannon-Wiener (`H'`)** y descargar el **Reporte PDF**.

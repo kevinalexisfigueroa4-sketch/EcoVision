@@ -26,10 +26,6 @@ class LoginRequest(BaseModel):
     password: str
 
 
-class DemoLoginRequest(BaseModel):
-    rol: str = Field(..., pattern="^(Administrador|Biologo|Guardaparque)$")
-
-
 class ForgotPasswordRequest(BaseModel):
     correo: EmailStr
 

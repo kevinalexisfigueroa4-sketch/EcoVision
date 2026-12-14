@@ -9,7 +9,7 @@
 
 | Código | Ruta | Funcionalidades Clave |
 | :--- | :--- | :--- |
-| **P-00** | `/login` | Split-Screen Login con JWT, **3 botones Demo (1 clic)** por rol, Registro con validación de contraseña fuerte, **Modal Ley 1581 de 2012** con scroll obligatorio al 100%, y flujo Recuperar/Restablecer contraseña. |
+| **P-00** | `/login` | Split-Screen Login seguro con correo, contraseña y JWT (sin accesos rápidos sin contraseña), Registro con validación de contraseña fuerte, **Modal Ley 1581 de 2012** con scroll obligatorio al 100%, y flujo Recuperar/Restablecer contraseña. |
 | **P-01** | `/mapa` | Selector global de **32 departamentos + Bogotá D.C.** (Huila `Activo` / demás `Próximamente`), 4 KPIs, mapa interactivo Leaflet con polígonos GeoJSON de reservas, pines codificados por color con popup en vivo, selector de capas (Estándar/Topográfico/Satélite), filtros de estado y feed en vivo de anomalías IA. |
 | **P-02** | `/dispositivos` | Inventario filtrable de estaciones virtuales, barras de batería solar (<20% ámbar, <10% rojo), modal CRUD con **mini-mapa interactivo** para coordenadas GPS, modal de detalle y baja lógica (`Inactivo`). |
 | **P-03** | `/sensores` | Filtros por dispositivo y tipo, creación con unidad automática y validación `min < max`, interruptor de activación/desactivación, última lectura en vivo y badge rojo `Anomalía IA`. |
