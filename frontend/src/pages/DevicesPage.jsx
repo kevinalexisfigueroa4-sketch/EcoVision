@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import L from "leaflet";
-import { Battery, Cpu, Eye, Plus, PowerOff, Search, X } from "lucide-react";
+import { Battery, Cpu, Eye, Pencil, Plus, Power, PowerOff, Search, X } from "lucide-react";
 import { apiRequest } from "../api/client";
 import { useAuth } from "../context/AuthContext";
 import { useTerritory } from "../context/TerritoryContext";
@@ -12,6 +12,7 @@ export default function DevicesPage() {
   const [reservas, setReservas] = useState([]);
   const [search, setSearch] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
+  const [editingId, setEditingId] = useState(null);
   const [detail, setDetail] = useState(null);
   const [form, setForm] = useState({
     codigo_nodo: "",
@@ -65,31 +66,79 @@ export default function DevicesPage() {
     };
   }, [modalOpen]);
 
-  const handleCreate = async (e) => {
+  const openCreateModal = () => {
+    setEditingId(null);
+    setForm({
+      codigo_nodo: "",
+      nombre: "",
+      id_reserva: "",
+      estrato: "Sotobosque",
+      latitud: selectedDepto?.latitud_centro || 2.5359,
+      longitud: selectedDepto?.longitud_centro || -75.5277,
+      bateria_pct: 95,
+    });
+    setModalOpen(true);
+  };
+
+  const openEditModal = (d) => {
+    setEditingId(d.id_dispositivo);
+    setForm({
+      codigo_nodo: d.codigo_nodo,
+      nombre: d.nombre,
+      id_reserva: d.id_reserva ? String(d.id_reserva) : "",
+      estrato: d.estrato,
+      latitud: d.latitud,
+      longitud: d.longitud,
+      bateria_pct: d.bateria_pct,
+    });
+    setModalOpen(true);
+  };
+
+  const handleSave = async (e) => {
     e.preventDefault();
     try {
-      await apiRequest("/api/v1/dispositivos", {
-        method: "POST",
-        body: {
-          ...form,
-          id_departamento: selectedDepto.id_departamento,
-          id_reserva: form.id_reserva ? Number(form.id_reserva) : null,
-          latitud: Number(form.latitud),
-          longitud: Number(form.longitud),
-          bateria_pct: Number(form.bateria_pct),
-        },
-      });
-      pushToast("Dispositivo creado", `Nodo ${form.codigo_nodo} registrado en ${selectedDepto.nombre}`, "success");
+      if (editingId) {
+        await apiRequest(`/api/v1/dispositivos/${editingId}`, {
+          method: "PUT",
+          body: {
+            nombre: form.nombre,
+            id_reserva: form.id_reserva ? Number(form.id_reserva) : null,
+            estrato: form.estrato,
+            latitud: Number(form.latitud),
+            longitud: Number(form.longitud),
+            bateria_pct: Number(form.bateria_pct),
+          },
+        });
+        pushToast("Dispositivo actualizado", `Cambios guardados en ${form.codigo_nodo}`, "success");
+      } else {
+        await apiRequest("/api/v1/dispositivos", {
+          method: "POST",
+          body: {
+            ...form,
+            id_departamento: selectedDepto.id_departamento,
+            id_reserva: form.id_reserva ? Number(form.id_reserva) : null,
+            latitud: Number(form.latitud),
+            longitud: Number(form.longitud),
+            bateria_pct: Number(form.bateria_pct),
+          },
+        });
+        pushToast("Dispositivo creado", `Nodo ${form.codigo_nodo} registrado en ${selectedDepto.nombre}`, "success");
+      }
       setModalOpen(false);
-      setForm({
-        codigo_nodo: "",
-        nombre: "",
-        id_reserva: "",
-        estrato: "Sotobosque",
-        latitud: selectedDepto.latitud_centro,
-        longitud: selectedDepto.longitud_centro,
-        bateria_pct: 95,
+      setEditingId(null);
+      load();
+    } catch (err) {
+      pushToast("Error", err.message, "critical");
+    }
+  };
+
+  const handleReactivate = async (id, code) => {
+    try {
+      await apiRequest(`/api/v1/dispositivos/${id}`, {
+        method: "PUT",
+        body: { estado_conexion: "En linea" },
       });
+      pushToast("Dispositivo reactivado", `${code} volvió a estado En linea`, "success");
       load();
     } catch (err) {
       pushToast("Error", err.message, "critical");
@@ -138,14 +187,7 @@ export default function DevicesPage() {
           </div>
           {user?.rol === "Administrador" && (
             <button
-              onClick={() => {
-                setForm((p) => ({
-                  ...p,
-                  latitud: selectedDepto?.latitud_centro || 2.5359,
-                  longitud: selectedDepto?.longitud_centro || -75.5277,
-                }));
-                setModalOpen(true);
-              }}
+              onClick={openCreateModal}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary text-white text-xs font-semibold hover:bg-emerald-hover"
             >
               <Plus className="w-4 h-4" /> Nuevo Dispositivo
@@ -205,7 +247,7 @@ export default function DevicesPage() {
                       {d.estado_conexion}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-right space-x-1.5">
+                  <td className="px-4 py-3 text-right space-x-1.5 whitespace-nowrap">
                     <button
                       onClick={() => openDetail(d.id_dispositivo)}
                       className="p-1.5 rounded-lg border border-border-subtle hover:bg-slate-100 text-slate-600"
@@ -213,14 +255,33 @@ export default function DevicesPage() {
                     >
                       <Eye className="w-3.5 h-3.5" />
                     </button>
-                    {user?.rol === "Administrador" && d.estado_conexion !== "Inactivo" && (
-                      <button
-                        onClick={() => handleDeactivate(d.id_dispositivo, d.codigo_nodo)}
-                        className="p-1.5 rounded-lg border border-critical/30 hover:bg-critical-container text-critical"
-                        title="Dar de baja lógica"
-                      >
-                        <PowerOff className="w-3.5 h-3.5" />
-                      </button>
+                    {user?.rol === "Administrador" && (
+                      <>
+                        <button
+                          onClick={() => openEditModal(d)}
+                          className="p-1.5 rounded-lg border border-border-subtle hover:bg-mint-soft text-primary"
+                          title="Editar dispositivo"
+                        >
+                          <Pencil className="w-3.5 h-3.5" />
+                        </button>
+                        {d.estado_conexion === "Inactivo" ? (
+                          <button
+                            onClick={() => handleReactivate(d.id_dispositivo, d.codigo_nodo)}
+                            className="p-1.5 rounded-lg border border-emerald/40 bg-mint-soft/60 hover:bg-mint-soft text-primary"
+                            title="Reactivar dispositivo"
+                          >
+                            <Power className="w-3.5 h-3.5" />
+                          </button>
+                        ) : (
+                          <button
+                            onClick={() => handleDeactivate(d.id_dispositivo, d.codigo_nodo)}
+                            className="p-1.5 rounded-lg border border-critical/30 hover:bg-critical-container text-critical"
+                            title="Dar de baja lógica (Apagar)"
+                          >
+                            <PowerOff className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                      </>
                     )}
                   </td>
                 </tr>
@@ -237,28 +298,29 @@ export default function DevicesPage() {
         </table>
       </div>
 
-      {/* Modal Crear Dispositivo con Mini-Mapa (HU26, HU27) */}
+      {/* Modal Crear / Editar Dispositivo con Mini-Mapa (HU26, HU27, HU28) */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
           <div className="w-full max-w-xl bg-white rounded-2xl shadow-2xl border border-border-subtle overflow-hidden">
             <div className="px-5 py-3.5 bg-primary text-white flex items-center justify-between">
               <span className="font-display font-bold flex items-center gap-2">
-                <Cpu className="w-4 h-4" /> Registrar Estación Virtual
+                <Cpu className="w-4 h-4" /> {editingId ? `Editar Estación (${form.codigo_nodo})` : "Registrar Estación Virtual"}
               </span>
               <button onClick={() => setModalOpen(false)}>
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <form onSubmit={handleCreate} className="p-5 space-y-3.5 text-xs">
+            <form onSubmit={handleSave} className="p-5 space-y-3.5 text-xs">
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="font-semibold block mb-1">Código Nodo (único)</label>
                   <input
                     required
+                    disabled={Boolean(editingId)}
                     placeholder="HUI-NUE-006"
                     value={form.codigo_nodo}
                     onChange={(e) => setForm({ ...form, codigo_nodo: e.target.value })}
-                    className="w-full rounded-lg border border-border-subtle px-3 py-2 font-mono"
+                    className="w-full rounded-lg border border-border-subtle px-3 py-2 font-mono disabled:bg-slate-100 disabled:text-slate-500"
                   />
                 </div>
                 <div>
