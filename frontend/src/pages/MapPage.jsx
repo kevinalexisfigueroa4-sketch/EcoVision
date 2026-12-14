@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import L from "leaflet";
-import { Cpu, Layers, Leaf, MapPin, Radio, ShieldAlert, Thermometer } from "lucide-react";
+import { ArrowUpRight, Cpu, Layers, Leaf, MapPin, Radio, ShieldAlert, Thermometer } from "lucide-react";
 import { apiRequest } from "../api/client";
 import { useTerritory } from "../context/TerritoryContext";
 
@@ -23,6 +24,7 @@ const TILE_LAYERS = {
 };
 
 export default function MapPage() {
+  const navigate = useNavigate();
   const { selectedDepto, lastWsEvent } = useTerritory();
   const [summary, setSummary] = useState(null);
   const [shannon, setShannon] = useState(null);
@@ -198,54 +200,88 @@ export default function MapPage() {
         </div>
       </div>
 
-      {/* 4 KPIs Superiores (Figura 2 Manual de Marca) */}
+      {/* 4 KPIs Superiores Interactivos (Figura 2 Manual de Marca) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-surface-card rounded-xl p-4 border border-border-subtle flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-lg bg-mint-soft text-primary flex items-center justify-center">
+        <button
+          type="button"
+          onClick={() => navigate("/dispositivos")}
+          className="group text-left bg-surface-card rounded-xl p-4 border border-border-subtle hover:border-primary/50 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer flex items-center gap-3.5 relative"
+        >
+          <div className="w-11 h-11 rounded-lg bg-mint-soft text-primary group-hover:bg-primary group-hover:text-white transition-colors flex items-center justify-center shrink-0">
             <Cpu className="w-5 h-5" />
           </div>
-          <div>
+          <div className="min-w-0 flex-1">
             <p className="text-xs text-on-surface-muted font-medium">Estaciones Activas</p>
             <p className="text-2xl font-mono font-bold text-on-surface">
-              {kpis.dispositivos_en_linea} <span className="text-sm font-normal text-on-surface-muted">/ {kpis.dispositivos_totales}</span>
+              {kpis.dispositivos_en_linea}{" "}
+              <span className="text-sm font-normal text-on-surface-muted">/ {kpis.dispositivos_totales}</span>
+            </p>
+            <p className="text-[11px] text-primary font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+              Ver dispositivos
             </p>
           </div>
-        </div>
+          <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-primary transition-colors absolute top-3 right-3" />
+        </button>
 
-        <div className="bg-surface-card rounded-xl p-4 border border-border-subtle flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-lg bg-mint-soft text-primary flex items-center justify-center">
+        <button
+          type="button"
+          onClick={() => navigate("/sensores")}
+          className="group text-left bg-surface-card rounded-xl p-4 border border-border-subtle hover:border-emerald/60 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer flex items-center gap-3.5 relative"
+        >
+          <div className="w-11 h-11 rounded-lg bg-mint-soft text-primary group-hover:bg-emerald group-hover:text-white transition-colors flex items-center justify-center shrink-0">
             <Thermometer className="w-5 h-5" />
           </div>
-          <div>
+          <div className="min-w-0 flex-1">
             <p className="text-xs text-on-surface-muted font-medium">Sensores en Línea</p>
             <p className="text-2xl font-mono font-bold text-on-surface">{kpis.sensores_activos}</p>
+            <p className="text-[11px] text-emerald-hover font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+              Ver sensores
+            </p>
           </div>
-        </div>
+          <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-emerald transition-colors absolute top-3 right-3" />
+        </button>
 
-        <div className="bg-surface-card rounded-xl p-4 border border-border-subtle flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-lg bg-critical-container text-critical flex items-center justify-center">
+        <button
+          type="button"
+          onClick={() => navigate("/alertas")}
+          className="group text-left bg-surface-card rounded-xl p-4 border border-border-subtle hover:border-critical/60 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer flex items-center gap-3.5 relative"
+        >
+          <div className="w-11 h-11 rounded-lg bg-critical-container text-critical group-hover:bg-critical group-hover:text-white transition-colors flex items-center justify-center shrink-0">
             <ShieldAlert className="w-5 h-5" />
           </div>
-          <div>
+          <div className="min-w-0 flex-1">
             <p className="text-xs text-on-surface-muted font-medium">Anomalías IA Activas</p>
             <p className="text-2xl font-mono font-bold text-critical">
               {kpis.anomalias_ia_activas}{" "}
               <span className="text-xs font-normal text-on-surface-muted">/ {kpis.alertas_activas} alertas</span>
             </p>
+            <p className="text-[11px] text-critical font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+              Abrir bandeja de alertas
+            </p>
           </div>
-        </div>
+          <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-critical transition-colors absolute top-3 right-3" />
+        </button>
 
-        <div className="bg-surface-card rounded-xl p-4 border border-border-subtle flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-lg bg-mint-soft text-primary flex items-center justify-center">
+        <button
+          type="button"
+          onClick={() => navigate("/mediciones")}
+          title={shannon?.interpretacion || "Analítica de biodiversidad"}
+          className="group text-left bg-surface-card rounded-xl p-4 border border-border-subtle hover:border-primary/50 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer flex items-center gap-3.5 relative"
+        >
+          <div className="w-11 h-11 rounded-lg bg-mint-soft text-primary group-hover:bg-primary group-hover:text-white transition-colors flex items-center justify-center shrink-0">
             <Leaf className="w-5 h-5" />
           </div>
-          <div>
+          <div className="min-w-0 flex-1">
             <p className="text-xs text-on-surface-muted font-medium">Índice de Shannon</p>
             <p className="text-2xl font-mono font-bold text-primary">
               {shannon ? `${Number(shannon.indice_shannon_h).toFixed(2)} H'` : "—"}
             </p>
+            <p className="text-[11px] text-primary font-medium truncate">
+              {shannon?.interpretacion || "Ver biodiversidad"}
+            </p>
           </div>
-        </div>
+          <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-primary transition-colors absolute top-3 right-3" />
+        </button>
       </div>
 
       {/* Microcopy oficial de Escalabilidad Territorial (Manual de Marca Sección 6) */}
