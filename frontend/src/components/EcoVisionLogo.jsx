@@ -55,7 +55,10 @@ export default function EcoVisionLogo({ size = 36, showWordmark = true, subtitle
             className={`font-sans font-bold tracking-tight block ${
               variant === "white" ? "text-white" : "text-primary"
             }`}
-            style={{ fontSize: safeSize >= 42 ? "1.35rem" : "1.125rem" }}
+            style={{
+              fontSize:
+                safeSize >= 56 ? "2rem" : safeSize >= 42 ? "1.35rem" : "1.125rem",
+            }}
           >
             EcoVision
           </span>

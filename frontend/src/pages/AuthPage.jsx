@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { CheckCircle2, Eye, EyeOff, KeyRound, Lock, Mail, Radio } from "lucide-react";
+import { CheckCircle2, Eye, EyeOff, KeyRound, Lock, Mail } from "lucide-react";
 import { apiRequest } from "../api/client";
 import { useAuth } from "../context/AuthContext";
 import EcoVisionLogo from "../components/EcoVisionLogo";
@@ -116,7 +116,7 @@ export default function AuthPage() {
   const isRegister = mode === "register";
 
   return (
-    <div className="min-h-screen lg:h-screen lg:overflow-hidden grid grid-cols-1 lg:grid-cols-2 bg-[#F8FAFC]">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden grid grid-cols-1 lg:grid-cols-[60%_40%] bg-[#F8FAFC]">
       {/* PANEL IZQUIERDO: Profundidad atmosférica, dosel tropical, topografía SVG y red IoT */}
       <div className="hidden lg:flex flex-col justify-between p-12 relative overflow-hidden bg-gradient-to-br from-[#022C22] via-[#043D30] to-[#064E3B] text-white">
         {/* Capa 1: Fotografía sutil de bosque de niebla / dosel tropical (22% opacidad) */}
@@ -182,61 +182,23 @@ export default function AuthPage() {
           ))}
         </svg>
 
-        {/* Bloque Superior: Logo + Badge Glassmorphism */}
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
-          <EcoVisionLogo size={44} variant="white" />
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-medium text-emerald-50">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#34D399] opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#34D399]" />
-            </span>
-            Piloto Activo: Huila · 32 Departamentos
-          </div>
+        {/* Bloque Superior: Logo EcoVision grande */}
+        <div className="relative z-10">
+          <EcoVisionLogo size={64} variant="white" />
         </div>
 
         {/* Bloque Central: Título principal + Eslogan */}
-        <div className="relative z-10 space-y-5 max-w-xl my-auto py-8">
-          <h2 className="font-sans font-bold text-4xl xl:text-[42px] text-white leading-[1.14] tracking-tight">
+        <div className="relative z-10 space-y-5 max-w-2xl my-auto py-8">
+          <h2 className="font-sans font-bold text-4xl xl:text-5xl text-white leading-[1.12] tracking-tight">
             Monitoreo IoT de Biodiversidad y Medio Biótico{" "}
             <span className="text-[#6EE7B7]">en Tiempo Real</span>
           </h2>
-          <p className="text-lg font-medium text-emerald-100/90 tracking-tight">
+          <p className="text-xl font-medium text-emerald-100/90 tracking-tight">
             Cada señal cuenta. Cada especie importa.
           </p>
         </div>
 
-        {/* Bloque Inferior: Tarjeta viva decorativa del ecosistema */}
-        <div className="relative z-10 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 space-y-3 max-w-lg">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-lg bg-[#34D399]/15 border border-[#34D399]/30 flex items-center justify-center text-[#6EE7B7] shrink-0">
-                <Radio className="w-4 h-4" />
-              </div>
-              <p className="font-mono text-xs font-semibold text-white truncate">
-                DEV-HUI-01 · Bosque Seco La Tatacoa
-              </p>
-            </div>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#34D399]/20 border border-[#34D399]/30 text-[11px] font-semibold text-[#6EE7B7] shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#34D399] animate-pulse" />
-              En línea
-            </span>
-          </div>
-
-          <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 font-mono text-xs">
-            <div className="px-2.5 py-1.5 rounded-lg bg-black/15">
-              <span className="text-emerald-100/70 text-[10px] block">Red Activa</span>
-              <span className="font-semibold text-white">8/8 Estaciones</span>
-            </div>
-            <div className="px-2.5 py-1.5 rounded-lg bg-black/15">
-              <span className="text-emerald-100/70 text-[10px] block">Telemetría</span>
-              <span className="font-semibold text-white">42 Sensores</span>
-            </div>
-            <div className="px-2.5 py-1.5 rounded-lg bg-black/15">
-              <span className="text-emerald-100/70 text-[10px] block">Biodiversidad</span>
-              <span className="font-semibold text-[#6EE7B7]">Shannon 2.84 H'</span>
-            </div>
-          </div>
-        </div>
+        <div />
       </div>
 
       {/* PANEL DERECHO: Gris piedra #F8FAFC con textura sutil de puntos + Tarjeta de Login */}
