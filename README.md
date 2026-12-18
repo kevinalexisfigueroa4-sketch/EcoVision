@@ -1,4 +1,4 @@
-# EcoVision — MVP Completo (Semanas 1 a 4)
+# EcoVision
 
 > **Plataforma Web IoT de Monitoreo de Biodiversidad y Medio Biótico**  
 > **Enfoque territorial:** Colombia (Piloto operativo en el departamento del **Huila**, escalable a los **32 departamentos + Bogotá D.C.**)
